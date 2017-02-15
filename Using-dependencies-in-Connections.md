@@ -1,4 +1,3 @@
-#Using dependencies in Connections
 The constructors that are defined in the state machine declaration class can be used on the generated class:
 
 ```java
