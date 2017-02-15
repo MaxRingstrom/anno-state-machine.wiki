@@ -1,3 +1,4 @@
 ## Table of contents
 1. [Manual](https://github.com/jayway/anno-statechart/wiki/Manual)
-2. [Using dependencies in Connections](https://github.com/jayway/anno-statechart/wiki/Using-dependencies-in-Connections)
+2. [Connections](https://github.com/jayway/anno-statechart/wiki/Connections-intro)
+3. [Using dependencies in Connections](https://github.com/jayway/anno-statechart/wiki/Using-dependencies-in-Connections)
