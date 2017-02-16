@@ -50,7 +50,7 @@ public boolean onEavesdropContentLoaded(SignalPayload payload) {
 
 ## Connection type priority
 1. Eavesdroppers - *All will run*
-2. Eavesdropping global connections - *All will run if no explicit connection's guard was* **satisfied**
+2. Eavesdropping global connections - *All will run*
 3. Explicit connections - *One or more will run depending on guards*
 4. Explicit global connections - *One or more will run if no explicit connection's guard was* **satisfied**
 
