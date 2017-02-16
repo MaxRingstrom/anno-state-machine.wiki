@@ -7,7 +7,7 @@ The wonderful thing about state machines is that you declare and visualise the l
 # Signal
 A signal represents an event or a request that may or may not be of interest for a specific state.
 # Signal payload
-Each signal **may** carry a payload of data with it.
+A signal **may** carry a payload of data with it.
 # Connection
 A Connection states that it is interested in reacting to a signal. There are many types of Connections but the most commonly used one listens for a specific signal in a specific state and moves the state machine to another state when the signal is received. A Connection runs a piece of code when it is activated. That is, code is run when a state transition occurs.
 # Guard
