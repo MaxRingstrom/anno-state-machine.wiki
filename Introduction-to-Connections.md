@@ -1,6 +1,6 @@
 Connections listen to signals and react to them.
 
-##Explicit connections##
+##Explicit connection##
 An **Explicit Connection** is the most commonly used connection. It listens for a signal in one state and moves the state machine to another state if its **Guard** is satisfied. The Connection method takes a *SignalPayload* as argument which is sent along with the signal.
 
 This connection transitions from "nameOfStateToListenIn" to "stateToMoveTo" when the "signalToListenFor" is intercepted.
@@ -36,3 +36,22 @@ public boolean onInternalServerError(SignalPayload payload) {
   return 500 == payload.getInt("ERROR_CODE", -1);
 }
 ```
+##Eavesdropping Connection
+An **Eavesdropping connection** reacts to signals in a state without it leading to a state transition. You create an eavesdropping connection by setting a wildcard "*" as the **to state**.
+```java
+@Connection( from = "RetrievingContent",
+             to = "*",
+             signal = "ContentLoaded")
+public boolean onEavesdropContentLoaded(SignalPayload payload) {
+  System.out.println("Eavesdropped that content has loaded!")
+  return true;
+}
+```
+
+## Connection type priority
+1. Eavesdroppers [Will always run]
+2. Explicit connections [One or more will run depending on Guards]
+3. Eavesdropping global connections [All will run if no explicit connection's guard was **satisfied**]
+4. Explicit global connections [One or more will run if no explicit connection's guard was **satisfied**]
+
+The order of execution of the Connections within one group is defined by the order of their declaration in the state machine declaration class.
