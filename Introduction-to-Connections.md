@@ -38,7 +38,7 @@ public boolean onInternalServerError(SignalPayload payload) {
   return 500 == payload.getInt("ERROR_CODE", -1);
 }
 ```
-##Eavesdropping Connection
+##Eavesdropper
 An **Eavesdropping connection** reacts to signals in a state without it leading to a state transition. You create an eavesdropping connection by setting a wildcard "*" as the **to state**.
 ```java
 @Connection( from = "RetrievingContent",
