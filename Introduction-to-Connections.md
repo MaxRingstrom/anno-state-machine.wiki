@@ -1,5 +1,4 @@
-Connections listen to signals and react to them.
-
+#Connection types
 ##Explicit connection##
 An **Explicit Connection** is the most commonly used connection. It listens for a signal in one state and moves the state machine to another state if its **Guard** is satisfied. The Connection method takes a *SignalPayload* as argument which is sent along with the signal.
 
@@ -72,7 +71,7 @@ public boolean onUnhandledError(SignalPayload payload) {
 }
 ```
 
-## Connection type priority
+# Connection type priority
 1. Eavesdroppers - *All will run*
 2. Global eavesdroppers - *All will run*
 3. Explicit connections - *One or more will run depending on guards*
