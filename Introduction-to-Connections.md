@@ -48,6 +48,20 @@ public boolean onEavesdropContentLoaded(SignalPayload payload) {
 }
 ```
 
+## Global Eavesdropper
+A Global eavesdropper listens to a signal regardless of the current state and will not result in a state transition. It is declared by using a wildcard as both the from and to state.
+```java
+@Connection( from = "*",
+             to = "*",
+             signal = "ButtonClicked")
+public boolean onEavesdropOnButtonClicks(SignalPayload payload) {
+  System.out.println("A button was clicked!")
+  return true;
+}
+```
+The example above would be able to eavesdrop on all button clicks regardless of state.
+## Global connection
+
 ## Connection type priority
 1. Eavesdroppers - *All will run*
 2. Global eavesdroppers - *All will run*
