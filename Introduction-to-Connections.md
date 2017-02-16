@@ -1,3 +1,6 @@
+[Connection types](#explicit-connection)
+
+[Connection type priorities](#Connection-type-priorities)
 #Connection types
 ##Explicit connection##
 An **Explicit Connection** is the most commonly used connection. It listens for a signal in one state and moves the state machine to another state if its **Guard** is satisfied. The Connection method takes a *SignalPayload* as argument which is sent along with the signal.
