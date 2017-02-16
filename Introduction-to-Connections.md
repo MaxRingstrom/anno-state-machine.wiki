@@ -61,6 +61,16 @@ public boolean onEavesdropOnButtonClicks(SignalPayload payload) {
 ```
 The example above would be able to eavesdrop on all button clicks regardless of state.
 ## Global connection
+A Global connection works in the same way as an Explicit connection but listens for a specific signal in all states. If the signal is sent but it isn't explicitly handled by an Explicit connection it will be intercepted by this Global connection.
+```java
+@Connection( from = "*",
+             to = "Error",
+             signal = "Error")
+public boolean onUnhandledError(SignalPayload payload) {
+  System.out.println("An error has occurred!")
+  return true;
+}
+```
 
 ## Connection type priority
 1. Eavesdroppers - *All will run*
