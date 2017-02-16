@@ -3,10 +3,12 @@ Connections listen to signals and react to them.
 ##Explicit connections##
 An **Explicit Connection** is the most commonly used connection. It listens for a signal in one state and moves the state machine to another state if its **Guard** is satisfied. The Connection method takes a *SignalPayload* as argument which is sent along with the signal.
 
+This connection transitions from "nameOfStateToListenIn" to "stateToMoveTo" when the "signalToListenFor" is intercepted.
+
 ```java
 @Connection( from = "nameOfStateToListenIn",
              to = "stateToMoveTo"
-             signal = "theSignalToListenFor")
+             signal = "signalToListenFor")
 public boolean someName(SignalPayload payload) {
   return true;
 }
