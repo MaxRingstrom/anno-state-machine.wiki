@@ -1,0 +1,1 @@
+The intention is to publish the anno-statechart lib on maven when it goes public. For now it can be created by compiling the annostatechartlib gradle module in the source tree.
