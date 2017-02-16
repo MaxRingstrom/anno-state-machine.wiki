@@ -49,9 +49,9 @@ public boolean onEavesdropContentLoaded(SignalPayload payload) {
 ```
 
 ## Connection type priority
-1. Eavesdroppers [Will always run]
-2. Explicit connections [One or more will run depending on Guards]
-3. Eavesdropping global connections [All will run if no explicit connection's guard was **satisfied**]
-4. Explicit global connections [One or more will run if no explicit connection's guard was **satisfied**]
+1. Eavesdroppers - *All will run*
+2. Explicit connections - *One or more will run depending on guards*
+3. Eavesdropping global connections - *All will run if no explicit connection's guard was* **satisfied**
+4. Explicit global connections - *One or more will run if no explicit connection's guard was* **satisfied**
 
 The order of execution of the Connections within one group is defined by the order of their declaration in the state machine declaration class.
