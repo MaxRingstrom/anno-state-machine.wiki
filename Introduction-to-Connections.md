@@ -8,7 +8,7 @@ There are two types of connections; transitions and spies.
 #Transitions
 Transitions are connections that move the state machine from one state to another.
 
-##Local signal transition##
+##Local signal transition
 A **Local signal transition** is the most commonly used connection. It listens for a specific signal in a specific state and moves the state machine to another state if its **Guard** is satisfied. The Connection method takes a *SignalPayload* as argument which is sent along with the signal.
 
 This connection transitions from "nameOfStateToListenIn" to "stateToMoveTo" when the "signalToListenFor" is intercepted.
@@ -55,20 +55,41 @@ public boolean onUnhandledError(SignalPayload payload) {
   return true;
 }
 ```
+## Local any signal transition
+Reacts to all signals in a specific state and moves the state machine from one state to another.
+```java
+@Connection( from = "Start",
+             to = "Unhandled",
+             signal = "*")
+public boolean onUnhandledSignalInStart(SignalPayload payload) {
+  System.out.println("A signal was not handled by a Local signal transition in Start")
+  return true;
+}
+```
+## Global any signal transition
+Reacts to all signals in a all states that have not been handled by another transition connections and moves the state machine from the current state to another.
+```java
+@Connection( from = "Start",
+             to = "Unhandled",
+             signal = "*")
+public boolean onUnhandledSignalInStart(SignalPayload payload) {
+  System.out.println("A signal was not handled by a Local signal transition in Start")
+  return true;
+}
+```
 #Spies
 Spies are connections that react to signals but do not move the state machine to another state.
 ##Local signal spy
 A **Local signal spy** reacts to a specific signal in a specific state without it leading to a state transition. You create a local specific signal spy by setting a wildcard "*" as the **to state**.
 ```java
-@Connection( from = "RetrievingContent",
+@Connection( from = "*",
              to = "*",
-             signal = "ContentLoaded")
-public boolean onSpiedContentLoaded(SignalPayload payload) {
-  System.out.println("Spied that content has loaded!")
+             signal = "Error")
+public boolean onUnhandledErrorSomewhere(SignalPayload payload) {
+  System.out.println("An error occurred");
   return true;
 }
 ```
-
 ## Global signal spy
 A **Global signal spy** listens to a specific signal in all states and will not result in a state transition. It is declared by using a wildcard as both the from and to state.
 ```java
@@ -81,6 +102,9 @@ public boolean onSpiedOnButtonClick(SignalPayload payload) {
 }
 ```
 The example above would be able to spy on all button clicks regardless of state.
+
+## Local any signal spy
+## Global any signal spy
 
 # Connection type priority
 
@@ -100,5 +124,3 @@ The example above would be able to spy on all button clicks regardless of state.
 8. Global any signal transitions - Called if no guards in 3, 4 or 7 are satisfied.
 
 The order of execution of the Connections within one group is defined by the order of their declaration in the state machine declaration class.
-
-![](https://github.com/jayway/anno-statechart/blob/master/doc/diagrams/ConnectionTypePriority.png)
