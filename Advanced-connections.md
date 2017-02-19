@@ -1,7 +1,7 @@
 There are two types of connections; transitions and spies.
 
-## Transitions are connections that move the state machine from one state to another.
-## Spies are connections that react to signals but do not move the state machine to another state.
+> Transitions are connections that move the state machine from one state to another.
+> Spies are connections that react to signals but do not move the state machine to another state.
 Local signal transition and Global signal transition Connections are described in [Basic connections](https://github.com/jayway/anno-statechart/wiki/Basic-connections). They are, as their names indicate, transition type Connections. Now we'll describe the remaining transition type Connections and all the Spy type Connections.
 
 ## Local any signal transition
