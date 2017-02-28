@@ -25,7 +25,7 @@ public boolean onUnhandledError(SignalPayload payload) {
 
 ...
 
-machine.send(Error, new SignalPayload().putInt("ERROR_CODE", 404));
+machine.send(Error, new SignalPayload().put("ERROR_CODE", 404));
 ```
 
 If a 404 error is received when *Getting data* the local signal transition's guard will be satisfied and a specific 404 error handling will be triggered. If any other error is received, the generic error handling will be triggered.
