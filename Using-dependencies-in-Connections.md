@@ -56,4 +56,4 @@ stateMachine.send(DependencyInjectedMachine.Signals.Init,
 )
 ```
 
-The setUp Connection's Guard is only satisfied when the dependency actually exists. We do not want to go to the Initialized state without our dependencies being properly set-up. See [Error handling](https://github.com/jayway/anno-statechart/wiki/Error-handling) for more information on how to handle this type of situation.
+The setUp Connection's Guard is only satisfied when the dependency actually exists. We do not want to go to the Initialized state without our dependencies being properly set-up. See [Recipes for error handling](https://github.com/jayway/anno-state-machine/wiki/Recipes-for-error-handling) for more information on how to handle this type of situation.
