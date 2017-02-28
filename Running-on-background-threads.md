@@ -40,7 +40,8 @@ The two state machines defined above will share the same background thread.
 By default the connection methods will be called by the thread in which the state machine executes. For CALLING_THREAD modes, this is the calling thread and for the other modes it is a background thread.
 > If you want the connection code to run on the UI thread, which you often want when modifying view hierarchies, you can set runOnUiThread to true in your @Connection annotation.
 ``` java
-@Connection(from = "Init", to = "LoadingContent", on = "Start", **runOnUiThread = true**)
+@Connection(from = "Init", to = "LoadingContent", on = "Start",
+        runOnUiThread = true)
 public boolean startLoadingContent(SignalPayload payload) {
     mLoadingView.setVisibility(View.VISIBLE);
     return true;
