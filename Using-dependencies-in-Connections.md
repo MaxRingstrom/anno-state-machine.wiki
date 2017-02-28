@@ -13,7 +13,7 @@ public class MyStateMachine {
     this.greeting = greeting;
   }
 
-  @Connection(from = "STRANGERS", to="INTRODUCED", signal="SAY_HELLO")
+  @Connection(from = "STRANGERS", to="INTRODUCED", on="SAY_HELLO")
   protected boolean sayHello(SignalPayload payload) {
     System.out.println(greeting);
     return true;
@@ -43,7 +43,7 @@ public class DependencyInjectedMachine {
 
   private Resources resources;
 
-  @Connection(from = "UnInitialized", to="Initialized", signal="Init")
+  @Connection(from = "UnInitialized", to="Initialized", on="Init")
   protected boolean setUp(SignalPayload payload) {
     this.resources = payload.getObject(KEY_RESOURCES, null);
     return resources != null;
