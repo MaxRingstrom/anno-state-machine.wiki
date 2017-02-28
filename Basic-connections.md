@@ -8,7 +8,7 @@ This connection transitions from "nameOfStateToListenIn" to "stateToMoveTo" when
 ```java
 @Connection( from = "nameOfStateToListenIn",
              to = "stateToMoveTo"
-             signal = "signalToListenFor")
+             on = "signalToListenFor")
 public boolean someName(SignalPayload payload) {
   return true;
 }
@@ -24,26 +24,26 @@ An example:
 ```java
 @Connection( from = "RetrievingContent",
              to = "ErrorNotFound",
-             signal = "Error")
+             on = "Error")
 public boolean onErrorNotFound(SignalPayload payload) {
   return 404 == payload.getInt("ERROR_CODE", -1);
 }
 
 @Connection( from = "RetrievingContent",
              to = "ErrorInternalServerError",
-             signal = "Error")
+             on = "Error")
 public boolean onInternalServerError(SignalPayload payload) {
   return 500 == payload.getInt("ERROR_CODE", -1);
 }
 ```
-The example above will make the onErrorNotFound connection's guard satisfied if the error code is 404, and onInternalServerError if the error code is 500. Note that the signal **Error** is used by both connections.
+The example above will satisfy the onErrorNotFound connection's guard if the error code is 404, and the onInternalServerError connection's guard if the error code is 500. Note that the signal **Error** is used by both connections.
 
 ## Global signal transition
-A **Global signal transition** works in the same way as a Local specific signal transition but listens for a specific signal in **all** states. If the signal is sent but it isn't handled by a Local transition it will be intercepted by this Global specific signal transition.
+A **Global signal transition** works in the same way as a Local signal transition but listens for a specific signal in **all** states. If the signal is sent but it isn't handled by a Local transition it will be intercepted by this Global signal transition.
 ```java
 @Connection( from = "*",
              to = "Error",
-             signal = "Error")
+             on = "Error")
 public boolean onUnhandledError(SignalPayload payload) {
   System.out.println("An error has occurred!")
   return true;
