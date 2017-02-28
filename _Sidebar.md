@@ -4,3 +4,4 @@
     3. [Basic Connections](https://github.com/jayway/anno-statechart/wiki/Basic-Connections)
     4. [Using dependencies in Connections](https://github.com/jayway/anno-statechart/wiki/Using-dependencies-in-Connections)
     5. [Advanced Connections](https://github.com/jayway/anno-state-machine/wiki/Advanced-connections)
+    6. [Connection priority order](https://github.com/jayway/anno-state-machine/wiki/Connection-priority-order)
