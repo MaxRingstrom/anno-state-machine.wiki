@@ -61,6 +61,7 @@ machine = null;
 // There are no more references to the state machine. When the garbage collector has time to execute it will automatically destroy the state machine and its corresponding background thread. Since the signal dispatch tasks have a reference to the state machine when they are running the connection methods the garbage collection will only occur in between signal dispatch tasks or when all signals have been handled.
 ```
 > The garbage collector seldom has time to run between signal dispatch tasks so if you want to make sure that connections are no longer called, call **shutDown()** on the machine.
+
 ```java
 MyStateMachineImpl machine = new MyStateMachineImpl();
 machine.init(STARTING_STATE);
