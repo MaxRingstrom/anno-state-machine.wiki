@@ -65,7 +65,11 @@ machine = null;
 ```java
 MyStateMachineImpl machine = new MyStateMachineImpl();
 machine.init(STARTING_STATE);
-machine.send(A_SIGNAL); // Might execute
+machine.send(A_SIGNAL); // Will most likely execute
+                        // It depends on if the executor has time to
+                        // schedule the signal task before the shutDown
+                        // call takes effect. In normal circumstances
+                        // this will always be the case.
 machine.shutDown();
 machine.send(ANOTHER_SIGNAL); // Won't execute
 ```
