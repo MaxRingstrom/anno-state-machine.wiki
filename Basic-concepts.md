@@ -1,5 +1,5 @@
 # State machine
-A state machine has a set of distinct states that a program can move between when signals are received.
+A state machine has a set of distinct states. One state is active at a time and the active state changes depending on the signals that are received.
 
 ![](https://github.com/jayway/anno-statechart/blob/master/doc/diagrams/StateMachineIntroduction.png)
 
