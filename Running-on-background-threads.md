@@ -80,3 +80,24 @@ machine.send(A_SIGNAL); // Will most likely execute.
 machine.shutDown();
 machine.send(ANOTHER_SIGNAL); // Won't execute
 ```
+
+When sharing a thread:
+```java
+MyStateMachineOneImpl machineOne = new MyStateMachineOneImpl();
+machineOne.init(MachineOne.State.STARTING_STATE);
+
+MyStateMachineTwoImpl machineTwo = new MyStateMachineTwoImpl();
+machineTwo.init(MachineTwo.State.STARTING_STATE);
+machineOne.send(MachineOne.Signal.A_SIGNAL); // Will execute
+machineOne = null;
+
+// The executor and its thread will not be destroyed since we
+// have a hard reference to one of the machines. However,
+// the machine that we null will be garbage collected..
+
+machineTwo.send(ANOTHER_SIGNAL); // Will execute
+
+machineTwo = null;
+
+// The executor and thread can now be destroyed
+```
