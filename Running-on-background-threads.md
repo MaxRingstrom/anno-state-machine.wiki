@@ -101,3 +101,5 @@ machineTwo = null;
 
 // The executor and thread can now be destroyed
 ```
+
+**It is still best practice to explicitly call shutDown**. Do not rely on the garbage collector. If you **do** forget to call shutDown there is a certain safe guard against reference leakage and unnecessary threads.
