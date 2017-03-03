@@ -2,7 +2,7 @@ If you write an application in which you wish to observe certain usage patterns 
 
 Create global state machine that can receive signals for common user actions, such as when going to a certain page or doing a certain action on a page. Send all signals to the state machine and write linked states for the behavior that you wish to observe. Then write an any signal or inverse signal transition that resets the state machine to the initial state if the user does an action that is not part of the behavior flow.
 
-## Example 1 - Track when the user likes something and then unlikes it directly after
+## Track when the user likes something and then unlikes it directly after
 You want to know when a user "regrets" liking something directly after they liked something. This can be used for when people accidentally like something while scrolling on a mobile phone. There are some interesting aspects here that can be hard to keep track of if not visualizing the states.
 
 ![](https://github.com/jayway/anno-state-machine/blob/master/doc/diagrams/LikeUnlikeExample.png)
