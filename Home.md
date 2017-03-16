@@ -1,3 +1,3 @@
-#Table of contents
+# Table of contents
 1. [Manual](https://github.com/jayway/anno-statechart/wiki/Manual)
 2. [Examples](https://github.com/jayway/anno-statechart/wiki/Examples)
