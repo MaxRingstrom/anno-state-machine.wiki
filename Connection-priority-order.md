@@ -15,4 +15,5 @@
 9. OnExit
 10. OnEnter
 11. Auto connections
+
 The order of execution of the Connections within one group is defined by the order of their declaration in the state machine declaration class.
