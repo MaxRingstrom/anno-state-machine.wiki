@@ -1,12 +1,12 @@
 There are a few patterns that are extremely useful when dealing with error type signals.
-#Catching unhandled errors - The general error handler
+# Catching unhandled errors - The general error handler
 ```java
 @Connection ( from = "*", to = "UnhandledError", on = "Error" )
 ```
 
 By creating a **global transition** that listens for the *Error* signal you have a general error handler that will be called when no local transition connections exist that handle the error.
 
-#Handling some errors differently
+# Handling some errors differently
 ```java
 @Connection ( from = "GettingData", to = "NotFoundError", on = "Error" )
 public boolean onNotFound(SignalPayload payload) {
