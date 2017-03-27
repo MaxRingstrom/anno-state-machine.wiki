@@ -1,6 +1,6 @@
-#Specifying the dispatch mode
+# Specifying the dispatch mode
 You can change the dispatch mode for the state machine by specifying a **dispatchMode** value on the @StateMachine annotation.
-#Running the state machine in the calling thread
+# Running the state machine in the calling thread
 The default is for the state machine code to be executed on the thread that sends a signal. This is ok if you send a signal from a background thread or if the code in your Connections are non blocking.
 > You should run the state machine on a background thread if you send a signal from a UI thread and the code in your Connections take more time than is appropriate.
 
@@ -14,7 +14,7 @@ or
 @StateMachine
 public class MyStateMachine {
 ```
-#Background queue
+# Background queue
 If you want the state machine to run in a separate background thread you can specify the mode BACKGROUND_QUEUE. This will create a new thread dedicated to your state machine.
 > The **send()** methods will return directly if you specify a dispatch mode that runs the state machine on a background thread. That is, the signal dispatch is asynchronous. You will not be able to depend on the connection handling code to run before continuing your execution flow.
 
@@ -23,7 +23,7 @@ If you want the state machine to run in a separate background thread you can spe
 public class MyStateMachine {
 ```
 
-#Shared background queue
+# Shared background queue
 If you do not want to create a separate thread for all state machines you can easily make them share the same background thread. You do this with the dispatch mode SHARED_BACKGROUND_QUEUE and by specifying a **queueId** value.
 
 ```java
@@ -102,6 +102,6 @@ machineTwo = null;
 // The executor and thread can now be destroyed
 ```
 
-#It is still best practice to explicitly call shutDown#
+**It is still best practice to explicitly call shutDown**
 
 Do not rely on the garbage collector. If you **do** forget to call shutDown there is a certain safe guard against reference leakage and unnecessary threads. However, you do not know exactly when the state machine will shut down, just that it will.
