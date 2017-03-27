@@ -28,7 +28,7 @@ public boolean onUnhandledSignal(SignalPayload payload) {
 }
 ```
 
-##Local signal spy
+## Local signal spy
 A **Local signal spy** reacts to a specific signal in a specific state without it leading to a state transition. You create a local specific signal spy by specifying a wildcard "*" as "to".
 ```java
 @Connection( from = "RetrievingData",
