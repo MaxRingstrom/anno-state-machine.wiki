@@ -1,6 +1,6 @@
 There are two basic connections that can be used to create surprisingly versatile state machines. There are six more types of connections that are explained further in [Advanced connections](https://github.com/jayway/anno-statechart/wiki/Advanced-connections). However, the two connection types described below are sufficient for a wide range of use cases.
 
-##Local signal transition
+## Local signal transition
 A **Local signal transition** is the most commonly used Connection. It listens for a specific signal in a specific state and moves, or **transitions**, the state machine to another state if its **Guard** is satisfied. The Connection method takes a *SignalPayload* as argument which is sent along with the signal.
 
 This connection transitions from "nameOfStateToListenIn" to "stateToMoveTo" when the "signalToListenFor" is intercepted.
@@ -14,7 +14,7 @@ public boolean someName(SignalPayload payload) {
 }
 ```
 
-###Guard
+### Guard
 The Guard allows for multiple Connections listening to the same signal but to react differently depending on the signal's **payload**.
 
 > The return value in the Connection method states whether or not the Connection's **Guard** is **satisfied**. The Guard is **satisfied** if the return value is true or **unsatisfied** if it is false.
@@ -50,6 +50,23 @@ public boolean onUnhandledError(SignalPayload payload) {
 }
 ```
 If you combine the example in the Guard section that listens for 404 and 500 errors with the above example you get a specific handling of 404 and 500 errors **and** a global error handling for all other errors.
+
+# State set-up and tear-down
+If you need to initialize dependencies when you enter a state and destroy or close them when you leave a state you can use the @OnEnter and @OnExit annotations as follows:
+```java
+@OnEnter("Start")
+public boolean onEnterStart() {
+    // Init state dependency
+    return true;
+}
+
+@OnExit("Start")
+public boolean onExitStart() {
+    // Destroy state dependency
+    return true;
+}
+```
+
 # Which Connection will be called first?
 
 > Local Connections are called before global Connections. This is true for transition type Connections, which both of the described Connections are.
