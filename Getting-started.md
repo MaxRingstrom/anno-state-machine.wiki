@@ -5,10 +5,10 @@ Make sure that you add jcenter as a repository if you do not work in Android Stu
 # anno-state-machine
 The base library that is platform independent and contains pure Java code.
 ```gradle
-compile 'com.jayway.annostatemachine:anno-state-machine:0.0.3'
+compile 'com.jayway.annostatemachine:anno-state-machine:0.0.4'
 ```
 # anno-state-machine-android
 An Android specific library that adds helper classes to the **anno-state-machine** library.
 ```gradle
-compile 'com.jayway.annostatemachine:anno-state-machine-android:0.0.3'
+compile 'com.jayway.annostatemachine:anno-state-machine-android:0.0.4'
 ```
