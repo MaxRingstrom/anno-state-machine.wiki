@@ -67,6 +67,21 @@ public boolean onExitStart() {
 }
 ```
 
+# Auto transitions
+An **Auto transition** automatically triggers a transition to another state. This is quite useful when you wish to have multiple connections to the same state and run the same code for all transitions. Instead of having duplicate code you can create an intermediate state with an auto transition. You can also use it to automatically transition the machine through a set of states.
+
+```java
+@Connection(from = "TriggerAuth", to = "Authenticating", on = "!")
+public boolean sendAuthRequest(SignalPayload payload) {
+    Api.sendAuthRequest(payload.getString(KEY_PASSWORD));
+    return true;
+}
+```
+
+When a transition is done to the TriggerAuth state it will automatically send the auth request and transition to the Authenticating state.
+
+**An auto transition always has a from and to state as well as "!" as signal.**
+
 # Which Connection will be called first?
 
 > Local Connections are called before global Connections. This is true for transition type Connections, which both of the described Connections are.
