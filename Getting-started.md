@@ -5,10 +5,12 @@ Make sure that you add jcenter as a repository if you do not work in Android Stu
 # anno-state-machine
 The base library that is platform independent and contains pure Java code.
 ```gradle
-compile 'com.jayway.annostatemachine:anno-state-machine:0.0.4'
+implementation 'com.jayway.annostatemachine:anno-state-machine:0.0.6'
 ```
+Follow the instructions [here](https://github.com/requery/requery/wiki/Gradle-&-Annotation-processing) to set up annotation processing for pure java projects with gradle.
 # anno-state-machine-android
 An Android specific library that adds helper classes to the **anno-state-machine** library.
 ```gradle
-compile 'com.jayway.annostatemachine:anno-state-machine-android:0.0.4'
+implementation 'com.jayway.annostatemachine:anno-state-machine-android:0.0.6'
+annotationProcessor 'com.jayway.annostatemachine:anno-state-machine-android:0.0.6'
 ```
