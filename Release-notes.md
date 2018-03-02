@@ -1,3 +1,9 @@
+# Version 1.0.2
+* Fixed issue #15 - An auto transition with runOnMainThread=true that was triggered from the init state lead to a main thread deadlock.
+# Version 1.0.1
+* Created a separate library (anno-state-machine-processor) for the annotation processor code
+# Version 1.0.0
+* Fixed issue where OnEnter and OnExit runOnUiThread didn't work
 # Version 0.0.6
 * Fixed issue where auto transitions weren't shown in model description unless the same state had local signal transitions.
 # Version 0.0.5
