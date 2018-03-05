@@ -2,6 +2,8 @@
 * SignalPayload is now optional in connection methods
 * Guards on connections are now optional (set boolean return on connections for guard, otherwise void)
 * Coloring guarded connections red in json model exporter
+
+**Warning - A bug has been found in production. This version breaks machines in which the SignalPayload argument is of type SignalPayload\<Signal\>. This will be fixed ASAP.**
 # Version 1.0.2
 * Fixed issue #15 - An auto transition with runOnMainThread=true that was triggered from the init state lead to a main thread deadlock.
 # Version 1.0.1
