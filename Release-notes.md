@@ -1,3 +1,5 @@
+# Version 1.1.1
+* Fixed bug where SignalPayload argument was not recognised if it had a generic type specified.
 # Version 1.1.0
 * SignalPayload is now optional in connection methods
 * Guards on connections are now optional (set boolean return on connections for guard, otherwise void)
