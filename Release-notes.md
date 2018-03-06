@@ -1,3 +1,5 @@
+# Version 1.1.2
+* Improved error handling when generating state machine implementation classes. Instead of failing the generation of the state machine which results in a lot of compile errors we now show warnings for invalid state machine declarations and fail after the machines have been compiled. 
 # Version 1.1.1
 * Fixed bug where SignalPayload argument was not recognised if it had a generic type specified.
 # Version 1.1.0
