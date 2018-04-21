@@ -1,3 +1,7 @@
+# Version 1.2.1
+* Automatically fetching payload data with the type and name of parameters in connection methods.
+# Version 1.2.0
+* Reporting throwables in StateMachineEventListener
 # Version 1.1.3
 * Fixed issue where an unreachable return statement was generated when using guardless auto connections
 # Version 1.1.2
