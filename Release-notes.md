@@ -1,3 +1,5 @@
+# Version 1.2.2
+* Allowing for multiple signals in connection. Separate signals with comma.
 # Version 1.2.1
 * Automatically fetching payload data with the type and name of parameters in connection methods.
 # Version 1.2.0
