@@ -1,5 +1,3 @@
-# Anno State Machine crash course
-
 ## Introduction
 Anno state machine is a library for Android/java code that allows you to write state machines easily without having to bother with writing code for signal dispatch, state transitions and thread handover among other things.
 
